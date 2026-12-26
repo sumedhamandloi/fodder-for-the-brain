@@ -417,5 +417,279 @@
    "spacing-effect",
    "library-alexandria"
   ]
+ },
+ {
+  "id": "great-stink",
+  "title": "The summer London couldn't breathe",
+  "topic": "History",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "In 1858 the Thames smelled so bad that Parliament finally paid for the sewers it had put off for years.",
+  "body": [
+   "For centuries London's waste ran, one way or another, into the Thames. By the 1850s the river was also a main source of drinking water, and cholera kept coming back.",
+   "The hot, dry summer of 1858 turned the river into an open sewer that baked in the sun. The smell, nicknamed \"the Great Stink\", reached the new Houses of Parliament on the riverbank. MPs hung curtains soaked in chloride of lime over the windows and talked about moving out.",
+   "Within weeks they passed a law funding a plan by the engineer Joseph Bazalgette: a network of intercepting sewers carrying waste east, away from the centre. Bazalgette deliberately made the pipes larger than his own estimates required, saying they would only be built once. That generosity is a big part of why much of the system still works today.",
+   "The irony is that many at the time thought cholera spread through bad air. The sewers helped anyway, because the real cause was contaminated water, as the physician John Snow had argued."
+  ],
+  "reflect": "What problem around you is tolerated simply because it hasn't yet become unbearable?",
+  "sources": [
+   {
+    "label": "Wikipedia: Great Stink",
+    "url": "https://en.wikipedia.org/wiki/Great_Stink"
+   },
+   {
+    "label": "Wikipedia: Joseph Bazalgette",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Bazalgette"
+   }
+  ],
+  "related": [
+   "library-alexandria",
+   "age-of-earth",
+   "longitude-clock"
+  ]
+ },
+ {
+  "id": "longitude-clock",
+  "title": "The clockmaker who found the sea's missing line",
+  "topic": "History",
+  "depth": "deep",
+  "minutes": 7,
+  "hook": "Sailors could tell how far north they were. How far east was a puzzle that cost ships and lives, until a carpenter built a clock.",
+  "body": [
+   "Latitude is fairly easy at sea: measure the height of the Sun at noon, or of the Pole Star at night. Longitude, your east–west position, is harder. The Earth turns 15 degrees an hour, so if you know the time at home and the local time where you are, the difference gives your longitude. The trouble was keeping home time on a rolling, damp ship. Pendulum clocks were useless there.",
+   "## A prize for the impossible",
+   "In 1714 the British Parliament passed the Longitude Act, offering up to £20,000 for a practical method. Many astronomers bet on the \"lunar distance\" method: reading the Moon's position against the stars like a clock hand.",
+   "## John Harrison's clocks",
+   "John Harrison, a self-taught carpenter and clockmaker from Lincolnshire, took the other path: a clock that could survive the sea. He spent decades on it. His first three marine timekeepers were large, brass and ingenious. His fourth, H4, finished in 1759, looked like an oversized pocket watch.",
+   "On a trial voyage to Jamaica in 1761–62, H4 kept time well enough to fix longitude within the Act's terms. The Board of Longitude, many of whose members favoured the astronomical method, was slow to pay in full. Harrison received further money only in 1773, with the help of King George III and Parliament.",
+   "## Both answers won",
+   "In the end both methods were used for years: lunar distances were cheap, while chronometers became affordable later. By the 1800s marine chronometers were standard equipment."
+  ],
+  "reflect": "When experts favour one kind of answer, how might that shape which answers they can see?",
+  "sources": [
+   {
+    "label": "Wikipedia: John Harrison",
+    "url": "https://en.wikipedia.org/wiki/John_Harrison"
+   },
+   {
+    "label": "Royal Museums Greenwich: Longitude found",
+    "url": "https://www.rmg.co.uk/stories/topics/harrisons-clocks-longitude-problem"
+   },
+   {
+    "label": "Wikipedia: Longitude rewards",
+    "url": "https://en.wikipedia.org/wiki/Longitude_rewards"
+   }
+  ],
+  "related": [
+   "great-stink",
+   "ada-lovelace",
+   "first-bug"
+  ]
+ },
+ {
+  "id": "great-wave",
+  "title": "The wave that is really about a mountain",
+  "topic": "Art",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "Look past the giant wave and you'll find Mount Fuji, small and still, right in the middle.",
+  "body": [
+   "*Under the Wave off Kanagawa*, usually called *The Great Wave*, is a woodblock print made by Katsushika Hokusai around 1831, when he was in his early seventies. It was one print in a series called *Thirty-six Views of Mount Fuji*.",
+   "It was not one painting but a design carved into wooden blocks and printed many times, cheaply enough for ordinary people to buy. Thousands of impressions were made. Museums around the world own one, which is why you can see \"the original\" in more than one city.",
+   "Part of its striking colour comes from Prussian blue, a synthetic pigment imported from Europe that was new and fashionable in Japan at the time. The fishermen in their boats are almost lost under the curling wave, while the mountain, the subject of the whole series, sits calmly in the distance."
+  ],
+  "reflect": "What in your life looks huge up close but is not really the subject of the picture?",
+  "sources": [
+   {
+    "label": "Wikipedia: The Great Wave off Kanagawa",
+    "url": "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa"
+   },
+   {
+    "label": "Wikipedia: Thirty-six Views of Mount Fuji",
+    "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji"
+   }
+  ],
+  "related": [
+   "vermeer-blue",
+   "serendipity",
+   "blue-sky"
+  ]
+ },
+ {
+  "id": "mondegreen",
+  "title": "Lady Mondegreen, who never existed",
+  "topic": "Literature",
+  "depth": "short",
+  "minutes": 2,
+  "hook": "A child misheard a line of an old ballad, and gave English a word for every misheard lyric since.",
+  "body": [
+   "As a girl, the American writer Sylvia Wright heard her mother read the Scottish ballad *The Bonny Earl o' Moray*. One verse ends: \"They hae slain the Earl o' Moray, / And laid him on the green.\"",
+   "Wright heard \"And Lady Mondegreen\", and pictured a loyal lady dying beside the earl. In a 1954 essay in *Harper's Magazine* she explained the mistake and proposed calling such mishearings *mondegreens*. The word stuck, and is now in major dictionaries.",
+   "Mondegreens happen because the brain doesn't just receive sounds; it predicts words and fills gaps with what seems likely. Sometimes, as Wright noted, the mistaken version is better than the real one."
+  ],
+  "reflect": "Is there a phrase you misheard for years? What did you imagine it meant?",
+  "sources": [
+   {
+    "label": "Wikipedia: Mondegreen",
+    "url": "https://en.wikipedia.org/wiki/Mondegreen"
+   },
+   {
+    "label": "Merriam-Webster: mondegreen",
+    "url": "https://www.merriam-webster.com/dictionary/mondegreen"
+   }
+  ],
+  "related": [
+   "serendipity",
+   "change-blindness",
+   "great-wave"
+  ]
+ },
+ {
+  "id": "first-bug",
+  "title": "The moth in the logbook",
+  "topic": "Technology",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "In 1947 engineers taped a real insect into a computer log. The joke was that \"bug\" was already an old word.",
+  "body": [
+   "On 9 September 1947 operators working on the Harvard Mark II computer traced a fault to a moth trapped in a relay. They taped it into the logbook with the note: \"First actual case of bug being found.\"",
+   "The story is often told as the origin of the word \"bug\". It isn't. Engineers had called faults \"bugs\" for decades; Thomas Edison used the word in the 1870s. The note is funny precisely because the team already used the term and had, for once, found a literal one.",
+   "The computing pioneer Grace Hopper, who worked on the Harvard machines, loved telling the story and helped make it famous. The logbook page, moth included, is now in the Smithsonian's National Museum of American History."
+  ],
+  "reflect": "What story do you \"know\" that might be a good story rather than the true one?",
+  "sources": [
+   {
+    "label": "Wikipedia: Bug (engineering)",
+    "url": "https://en.wikipedia.org/wiki/Bug_(engineering)"
+   },
+   {
+    "label": "Wikipedia: Grace Hopper",
+    "url": "https://en.wikipedia.org/wiki/Grace_Hopper"
+   }
+  ],
+  "related": [
+   "ada-lovelace",
+   "longitude-clock",
+   "mondegreen"
+  ]
+ },
+ {
+  "id": "zeigarnik",
+  "title": "Why unfinished things follow you around",
+  "topic": "Psychology",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "A waiter remembered unpaid orders perfectly and forgot them the moment they were paid. Or so the story goes.",
+  "body": [
+   "In the 1920s the psychologist Bluma Zeigarnik, working in Kurt Lewin's group in Berlin, tested an idea reportedly sparked by watching waiters. She gave people a series of small tasks and interrupted some of them. Afterwards, many people recalled the interrupted tasks better than the finished ones. This became known as the *Zeigarnik effect*.",
+   "It is a lovely idea, and it matches how an unfinished email can nag at you. But later studies have been mixed: some find the effect, some find the opposite, and it seems to depend on how much people care about the task.",
+   "A related, better-supported finding is gentler. Studies by E. J. Masicampo and Roy Baumeister suggest that simply making a concrete plan for an unfinished goal can quiet those nagging thoughts, even before you act on it."
+  ],
+  "reflect": "What unfinished thing is following you around today? What is the smallest plan that would let it rest?",
+  "sources": [
+   {
+    "label": "Wikipedia: Zeigarnik effect",
+    "url": "https://en.wikipedia.org/wiki/Zeigarnik_effect"
+   },
+   {
+    "label": "Masicampo & Baumeister (2011), \"Consider it done!\"",
+    "url": "https://doi.org/10.1037/a0024192"
+   }
+  ],
+  "related": [
+   "spacing-effect",
+   "dichotomy-of-control",
+   "change-blindness"
+  ]
+ },
+ {
+  "id": "bee-hexagons",
+  "title": "Why bees build in hexagons",
+  "topic": "Nature",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "Mathematicians guessed it for nearly two thousand years and proved it in 1999.",
+  "body": [
+   "If you want to divide a flat surface into equal cells with the least total wall, which shape should you use? The ancient Greek mathematician Pappus of Alexandria admired bees for choosing the hexagon. Of the three regular shapes that tile a plane with no gaps (triangles, squares and hexagons), the hexagon encloses the most area for its perimeter.",
+   "The stronger claim, that no shape at all, even with curved sides, beats the regular hexagon, is called the *honeycomb conjecture*. The mathematician Thomas Hales proved it in 1999.",
+   "Wax is expensive for bees: they have to eat a lot of honey to make it. So less wall means less work. Some researchers think the cells start out roughly round and are pulled into neat hexagons as the warm wax settles, so the bees may get some of the geometry for free."
+  ],
+  "reflect": "Where in your life might a good shape do some of the work for you?",
+  "sources": [
+   {
+    "label": "Wikipedia: Honeycomb conjecture",
+    "url": "https://en.wikipedia.org/wiki/Honeycomb_conjecture"
+   },
+   {
+    "label": "Wikipedia: Honeycomb",
+    "url": "https://en.wikipedia.org/wiki/Honeycomb"
+   }
+  ],
+  "related": [
+   "octopus-arms",
+   "wood-wide-web",
+   "tardigrades"
+  ]
+ },
+ {
+  "id": "marys-room",
+  "title": "Mary, who knew everything about red",
+  "topic": "Philosophy",
+  "depth": "short",
+  "minutes": 3,
+  "hook": "A scientist knows every physical fact about colour, but has never seen one. What does she learn when she steps outside?",
+  "body": [
+   "In 1982 the philosopher Frank Jackson described a thought experiment. Mary is a brilliant scientist who has lived her whole life in a black-and-white room, learning about the world through black-and-white screens. She knows every physical fact there is about colour vision: wavelengths, cones in the eye, signals in the brain.",
+   "One day she walks out and sees a red tomato. Does she learn something new?",
+   "Many people feel she does: she learns *what it is like* to see red. If so, Jackson argued, there are facts about experience that aren't physical facts, and physicalism (the view that everything is physical) is incomplete. Critics answer that Mary gains a new ability or a new way of knowing an old fact, not a new fact. Jackson himself later changed his mind and came to reject the argument."
+  ],
+  "reflect": "Is there something you understood only after experiencing it, even though you'd read all about it?",
+  "sources": [
+   {
+    "label": "Stanford Encyclopedia of Philosophy: Qualia, the knowledge argument",
+    "url": "https://plato.stanford.edu/entries/qualia-knowledge/"
+   },
+   {
+    "label": "Wikipedia: Knowledge argument",
+    "url": "https://en.wikipedia.org/wiki/Knowledge_argument"
+   }
+  ],
+  "related": [
+   "ship-of-theseus",
+   "blue-sky",
+   "change-blindness"
+  ]
+ },
+ {
+  "id": "age-of-earth",
+  "title": "How a meteorite told us the Earth's age",
+  "topic": "Science",
+  "depth": "deep",
+  "minutes": 6,
+  "hook": "Clair Patterson measured the age of the Earth, then spent years fighting the lead in petrol that kept spoiling his samples.",
+  "body": [
+   "For centuries estimates of the Earth's age ranged wildly, from a few thousand years to hundreds of millions. Radioactivity in the early 1900s offered a clock: some elements decay into others at steady, measurable rates.",
+   "## A clock made of lead",
+   "Uranium slowly decays into lead. Compare the different kinds (isotopes) of lead in a rock and you can work out how long that clock has been running. But the Earth's own rocks are constantly recycled, so few date back to the beginning.",
+   "The geochemist Clair Patterson's insight was to use meteorites, leftover building material from the same time as the planets. In 1956 he published an age of about 4.55 billion years, from lead in the Canyon Diablo meteorite. Today's figure, 4.54 billion years give or take about 50 million, is barely different.",
+   "## The lead everywhere",
+   "To get there Patterson had to remove contamination from his lab, and he found lead everywhere: in the air, the water, the dust. Much of it came from leaded petrol. He spent much of the rest of his career showing that modern lead levels were far above natural ones, against strong opposition from industry. Leaded petrol was later phased out across the world."
+  ],
+  "reflect": "What has your own careful work revealed by accident, while you were looking for something else?",
+  "sources": [
+   {
+    "label": "Wikipedia: Clair Cameron Patterson",
+    "url": "https://en.wikipedia.org/wiki/Clair_Cameron_Patterson"
+   },
+   {
+    "label": "Wikipedia: Age of Earth",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Earth"
+   }
+  ],
+  "related": [
+   "plate-tectonics",
+   "great-stink",
+   "blue-sky"
+  ]
  }
 ]

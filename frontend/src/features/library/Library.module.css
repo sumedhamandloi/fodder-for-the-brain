@@ -28,6 +28,17 @@
 }
 .cardBtn:hover { background: #fff3c4; }
 .pick { display: grid; gap: 4px; }
+.book {
+  display: grid;
+  gap: 4px;
+  padding: calc(var(--px) * 3) calc(var(--px) * 4);
+  background: var(--c-parchment-hi);
+  border: calc(var(--px) * 1) solid var(--c-wood);
+  border-left-width: calc(var(--px) * 3); /* a book spine */
+  box-shadow: 0 calc(var(--px) * 1) 0 var(--c-parchment-lo);
+  color: var(--c-ink);
+}
+.bookLink { font-family: var(--font-read); font-size: 15px; color: var(--c-forest); justify-self: start; }
 .because { font-family: var(--font-read); font-style: italic; font-size: 14px; color: #8e4c64; padding-left: calc(var(--px) * 2); }
 .cardMeta { font-family: var(--font-pixel); font-size: calc(var(--px) * 4); color: var(--c-moss); }
 .cardTitle { font-family: var(--font-read); font-weight: 600; font-size: clamp(17px, calc(var(--px) * 6), 21px); }

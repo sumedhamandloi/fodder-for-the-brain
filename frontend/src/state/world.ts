@@ -30,7 +30,8 @@ export type LibraryView =
   | { kind: 'shelf'; id: string }
   | { kind: 'read'; id: string; from?: LibraryView }
   | { kind: 'saved' }
-  | { kind: 'desk' }; // today's read + picks for you
+  | { kind: 'desk' } // today's read + picks for you
+  | { kind: 'books' }; // real books on the hearth bookcase
 
 export interface Hotspot {
   id: string;

@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10291E" />
     <title>Fodder for the Brain</title>
+    <!-- the UI frame art is needed on the very first screen: fetch it before the JS arrives -->
+    <link rel="preload" as="image" href="/assets/ui_panel.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/ui_button.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/ui_button_hover.png" />
+    <link rel="preload" as="image" href="/assets/ui_button_press.png" />
+    <link rel="preload" as="image" href="/assets/ui_chip.png" />
+    <link rel="preload" as="image" href="/assets/ui_key.png" />
+    <link rel="preload" as="image" href="/assets/pet_frog.png" />
+    <link rel="preload" as="fetch" href="/assets/manifest.json" crossorigin="anonymous" />
   </head>
   <body>
     <div id="root"></div>

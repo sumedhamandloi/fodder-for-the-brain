@@ -29,9 +29,10 @@ export class LibraryScene extends InteriorScene {
       spawn: [240, 252],
       exitTo: 'main-world',
       spots: [
-        { id: 'shelf_world', label: 'The World Around Us shelf', x: 60, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_world' } }) },
-        { id: 'shelf_stories', label: 'Stories & Making shelf', x: 118, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_stories' } }) },
-        { id: 'shelf_mind', label: 'Mind & Meaning shelf', x: 340, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_mind' } }) },
+        { id: 'shelf_world', label: 'The World Around Us shelf', x: 38, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_world' } }) },
+        { id: 'shelf_stories', label: 'Stories & Making shelf', x: 82, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_stories' } }) },
+        { id: 'shelf_mind', label: 'Mind & Meaning shelf', x: 126, y: 166, open: () => set({ reading: { kind: 'shelf', id: 'shelf_mind' } }) },
+        { id: 'books', label: 'The hearth bookcase (real books)', x: 398, y: 166, open: () => set({ reading: { kind: 'books' } }) },
         { id: 'desk', label: "Today's read", x: 98, y: 230, open: () => set({ reading: { kind: 'desk' } }) },
         {
           id: 'chair', label: 'Your saved ideas (the armchair)', x: 388, y: 230,

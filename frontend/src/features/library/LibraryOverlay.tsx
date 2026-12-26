@@ -4,6 +4,7 @@ import { useWorld, LibraryView } from '../../state/world';
 import { useSession, toggleIdea } from '../../state/session';
 import { READS, SHELVES, byId, Read, readOfTheDay } from './content';
 import { track, usePicks } from '../../services/learning';
+import { BOOKS, BOOK_SHELVES, Book, bookLink } from './books';
 import s from './Library.module.css';
 
 const close = () => useWorld.getState().set({ reading: null });
@@ -27,6 +28,7 @@ export function LibraryOverlay() {
       {view.kind === 'shelf' && <Shelf id={view.id} />}
       {view.kind === 'saved' && <Saved />}
       {view.kind === 'desk' && <Desk />}
+      {view.kind === 'books' && <Books />}
       {view.kind === 'read' && <Reader id={view.id} from={view.from} scrollRef={ref} />}
     </div>
   );
@@ -104,6 +106,37 @@ function Desk() {
         </>
       )}
       <PixelButton onClick={close}>Step away from the desk</PixelButton>
+    </PixelPanel>
+  );
+}
+
+/** The hearth bookcase: real books, each with a reason to pick it up and a way to find it. */
+function Books() {
+  const [shelf, setShelf] = useState<Book['shelf']>('world');
+  return (
+    <PixelPanel className={s.panel} title="The hearth bookcase" role="dialog" aria-modal="true" aria-label="The hearth bookcase">
+      <p className={s.sub}>Real books, for when a short read isn’t enough</p>
+      <div className={s.row}>
+        {BOOK_SHELVES.map((b) => (
+          <PixelButton key={b.id} variant="quiet" aria-pressed={shelf === b.id} onClick={() => setShelf(b.id)}>
+            {b.label}
+          </PixelButton>
+        ))}
+      </div>
+      <ul className={s.cards}>
+        {BOOKS.filter((b) => b.shelf === shelf).map((b) => {
+          const link = bookLink(b);
+          return (
+            <li key={b.id} className={s.book}>
+              <span className={s.cardMeta}>{b.author} · {b.year}{b.free ? ' · free to read' : ''}</span>
+              <span className={s.cardTitle}>{b.title}</span>
+              <span className={s.cardHook}>{b.why}</span>
+              <a className={s.bookLink} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+            </li>
+          );
+        })}
+      </ul>
+      <PixelButton onClick={close}>Step back from the hearth</PixelButton>
     </PixelPanel>
   );
 }
