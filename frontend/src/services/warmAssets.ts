@@ -4,6 +4,7 @@
  * decoded copies, and Phaser's loader then hits the HTTP cache instead of the network.
  */
 import type { Manifest } from '../game/assets';
+import { BOOKS, bookCover } from '../features/library/books';
 
 const ROOT = '/assets/';
 const kept: HTMLImageElement[] = []; // hold references so decoded images aren't dropped
@@ -43,6 +44,8 @@ export function warmAssets() {
         if (s.seasonal) for (const season of ['summer', 'autumn', 'winter']) files.push(`${key}__${season}.png`);
       }
       files.filter((f) => !done.has(f)).forEach((f) => warm(f));
+      // book covers last: only the hearth bookcase shows them
+      BOOKS.forEach((b) => warm(bookCover(b).replace(ROOT, '')));
     })
     .catch(() => {}); // the game's own loader will still fetch everything
 }

@@ -12,6 +12,15 @@ export interface Source {
   url: string;
 }
 
+/** A freely licensed picture for a read (from Wikimedia Commons), credited under the image. */
+export interface ReadImage {
+  alt: string;
+  credit: string; // who made it
+  license: string; // e.g. "Public domain", "CC BY-SA 4.0"
+  licenseUrl?: string;
+  source: string; // the file's page on Wikimedia Commons
+}
+
 export interface Read {
   id: string;
   title: string;
@@ -23,7 +32,10 @@ export interface Read {
   reflect: string; // a question to sit with
   sources: Source[];
   related: string[]; // at most three ids: "follow the thought"
+  image?: ReadImage; // files live at /assets/reads/<id>.jpg (and <id>_s.jpg for shelf thumbnails)
 }
+
+export const readImage = (r: Read, small = false) => `/assets/reads/${r.id}${small ? '_s' : ''}.jpg`;
 
 /** The reads live in reads.json so the Python learning engine can use exactly the same library. */
 export const READS: Read[] = readsJson as Read[];

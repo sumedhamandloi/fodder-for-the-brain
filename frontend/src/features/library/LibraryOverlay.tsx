@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { PixelButton, PixelPanel } from '../../ui/Pixel';
 import { useWorld, LibraryView } from '../../state/world';
 import { useSession, toggleIdea } from '../../state/session';
-import { READS, SHELVES, byId, Read, readOfTheDay } from './content';
+import { READS, SHELVES, byId, Read, readImage, readOfTheDay } from './content';
 import { track, usePicks } from '../../services/learning';
-import { BOOKS, BOOK_SHELVES, Book, bookLink } from './books';
+import { BOOKS, BOOK_SHELVES, Book, bookCover, bookLink } from './books';
 import s from './Library.module.css';
 
 const close = () => useWorld.getState().set({ reading: null });
@@ -37,12 +37,15 @@ export function LibraryOverlay() {
 function ReadCardInner({ r, from }: { r: Read; from: LibraryView }) {
   const saved = useSession((st) => st.ideas.includes(r.id));
   return (
-    <button type="button" className={s.cardBtn} onClick={() => open({ kind: 'read', id: r.id, from })}>
-      <span className={s.cardMeta}>
-        {r.topic} · {r.depth === 'deep' ? 'Deep dive' : 'Short read'} · {r.minutes} min{saved ? ' · saved' : ''}
+    <button type="button" className={`${s.cardBtn} ${r.image ? s.withThumb : ''}`} onClick={() => open({ kind: 'read', id: r.id, from })}>
+      {r.image && <img className={s.thumb} src={readImage(r, true)} alt="" loading="lazy" decoding="async" width={64} height={64} />}
+      <span className={s.cardText}>
+        <span className={s.cardMeta}>
+          {r.topic} · {r.depth === 'deep' ? 'Deep dive' : 'Short read'} · {r.minutes} min{saved ? ' · saved' : ''}
+        </span>
+        <span className={s.cardTitle}>{r.title}</span>
+        <span className={s.cardHook}>{r.hook}</span>
       </span>
-      <span className={s.cardTitle}>{r.title}</span>
-      <span className={s.cardHook}>{r.hook}</span>
     </button>
   );
 }
@@ -128,14 +131,18 @@ function Books() {
           const link = bookLink(b);
           return (
             <li key={b.id} className={s.book}>
-              <span className={s.cardMeta}>{b.author} · {b.year}{b.free ? ' · free to read' : ''}</span>
-              <span className={s.cardTitle}>{b.title}</span>
-              <span className={s.cardHook}>{b.why}</span>
-              <a className={s.bookLink} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+              <img className={s.cover} src={bookCover(b)} alt={`Cover of ${b.title}`} loading="lazy" decoding="async" width={60} height={90} />
+              <div className={s.bookText}>
+                <span className={s.cardMeta}>{b.author} · {b.year}{b.free ? ' · free to read' : ''}</span>
+                <span className={s.cardTitle}>{b.title}</span>
+                <span className={s.cardHook}>{b.why}</span>
+                <a className={s.bookLink} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+              </div>
             </li>
           );
         })}
       </ul>
+      <p className={s.credit}>Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>.</p>
       <PixelButton onClick={close}>Step back from the hearth</PixelButton>
     </PixelPanel>
   );
@@ -188,6 +195,16 @@ function Reader({ id, from, scrollRef }: { id: string; from?: LibraryView; scrol
         {r.topic} · {r.depth === 'deep' ? 'Deep dive' : 'Short read'} · about {r.minutes} minutes
       </p>
       <h2 className={s.title} tabIndex={-1}>{r.title}</h2>
+      {r.image && (
+        <figure className={s.figure}>
+          <img src={readImage(r)} alt={r.image.alt} decoding="async" />
+          <figcaption>
+            {r.image.credit} ·{' '}
+            {r.image.licenseUrl ? <a href={r.image.licenseUrl} target="_blank" rel="noopener noreferrer">{r.image.license}</a> : r.image.license} ·{' '}
+            <a href={r.image.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+          </figcaption>
+        </figure>
+      )}
       {r.body.map((para, i) =>
         para.startsWith('## ') ? (
           <h3 key={i} className={s.h3}>{para.slice(3)}</h3>
