@@ -5,6 +5,7 @@
  */
 import type { Manifest } from '../game/assets';
 import { BOOKS, bookCover } from '../features/library/books';
+import { READS, readImage } from '../features/library/content';
 
 const ROOT = '/assets/';
 const kept: HTMLImageElement[] = []; // hold references so decoded images aren't dropped
@@ -46,6 +47,8 @@ export function warmAssets() {
       files.filter((f) => !done.has(f)).forEach((f) => warm(f));
       // book covers last: only the hearth bookcase shows them
       BOOKS.forEach((b) => warm(bookCover(b).replace(ROOT, '')));
+      // small shelf thumbnails too; full article pictures load when a read is opened
+      READS.forEach((r) => r.image && warm(readImage(r, true).replace(ROOT, '')));
     })
     .catch(() => {}); // the game's own loader will still fetch everything
 }

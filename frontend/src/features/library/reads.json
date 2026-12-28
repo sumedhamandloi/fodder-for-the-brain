@@ -27,7 +27,13 @@
    "vermeer-blue",
    "tardigrades",
    "plate-tectonics"
-  ]
+  ],
+  "image": {
+   "alt": "An evening sky fading from deep blue overhead to orange at the horizon, seen from 500 metres up",
+   "credit": "Rnbc",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Rayleigh_scattering_after_sunset_at_500m_altitude-2008.jpg"
+  }
  },
  {
   "id": "tardigrades",
@@ -57,7 +63,14 @@
    "octopus-arms",
    "wood-wide-web",
    "blue-sky"
-  ]
+  ],
+  "image": {
+   "alt": "A tardigrade seen under a scanning electron microscope: a plump body on eight stubby legs",
+   "credit": "Schokraie et al., PLOS ONE (2012)",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2_(white_background).png"
+  }
  },
  {
   "id": "plate-tectonics",
@@ -97,7 +110,13 @@
    "library-alexandria",
    "wood-wide-web",
    "tardigrades"
-  ]
+  ],
+  "image": {
+   "alt": "Alfred Wegener, around 1924 to 1930",
+   "credit": "Unknown photographer",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfred_Wegener_ca.1924-30.jpg"
+  }
  },
  {
   "id": "change-blindness",
@@ -127,7 +146,14 @@
    "spacing-effect",
    "ship-of-theseus",
    "octopus-arms"
-  ]
+  ],
+  "image": {
+   "alt": "Two almost identical photos of a globe sculpture by a river, side by side, with a few small differences",
+   "credit": "jjron",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Globe_and_high_court_(Spot_the_difference).jpg"
+  }
  },
  {
   "id": "spacing-effect",
@@ -165,7 +191,13 @@
    "change-blindness",
    "dichotomy-of-control",
    "ada-lovelace"
-  ]
+  ],
+  "image": {
+   "alt": "Hermann Ebbinghaus, the psychologist who measured his own forgetting",
+   "credit": "Unknown photographer",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg"
+  }
  },
  {
   "id": "ship-of-theseus",
@@ -195,7 +227,14 @@
    "dichotomy-of-control",
    "change-blindness",
    "library-alexandria"
-  ]
+  ],
+  "image": {
+   "alt": "Olympias, a full-size modern reconstruction of an ancient Greek trireme, moored in Athens",
+   "credit": "Da jackson",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Olympias%22,_Nachbau_einer_Triere_im_Schiffsmuseum_Trokadero_Marina,_Paleo_Faliro,_Athen.jpg"
+  }
  },
  {
   "id": "dichotomy-of-control",
@@ -229,7 +268,13 @@
    "ship-of-theseus",
    "spacing-effect",
    "serendipity"
-  ]
+  ],
+  "image": {
+   "alt": "An 18th-century engraving of Epictetus seated, writing in a book",
+   "credit": "William Sonmans and Michael Burghers (1715)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Epicteti_Enchiridion_Latinis_versibus_adumbratum_(Oxford_1715)_frontispiece_(cropped).jpg"
+  }
  },
  {
   "id": "library-alexandria",
@@ -259,7 +304,13 @@
    "plate-tectonics",
    "ada-lovelace",
    "serendipity"
-  ]
+  ],
+  "image": {
+   "alt": "A 19th-century artist’s impression of scholars at work in the Library of Alexandria",
+   "credit": "O. Von Corven (19th century)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg"
+  }
  },
  {
   "id": "vermeer-blue",
@@ -289,7 +340,13 @@
    "blue-sky",
    "serendipity",
    "library-alexandria"
-  ]
+  ],
+  "image": {
+   "alt": "Girl with a Pearl Earring by Johannes Vermeer, around 1665, in her blue and yellow turban",
+   "credit": "Johannes Vermeer, Mauritshuis",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+  }
  },
  {
   "id": "serendipity",
@@ -318,7 +375,13 @@
    "ada-lovelace",
    "dichotomy-of-control",
    "vermeer-blue"
-  ]
+  ],
+  "image": {
+   "alt": "Portrait of Horace Walpole by Joshua Reynolds",
+   "credit": "Joshua Reynolds",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Horace_Walpole.jpg"
+  }
  },
  {
   "id": "octopus-arms",
@@ -347,7 +410,14 @@
    "tardigrades",
    "wood-wide-web",
    "change-blindness"
-  ]
+  ],
+  "image": {
+   "alt": "Close-up of an octopus’s arm and its rows of suckers",
+   "credit": "Betty Wills (Atsme)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CU_octopus_suckers_0459.jpg"
+  }
  },
  {
   "id": "wood-wide-web",
@@ -386,7 +456,14 @@
    "octopus-arms",
    "plate-tectonics",
    "tardigrades"
-  ]
+  ],
+  "image": {
+   "alt": "White threads of fungal mycelium spreading through the soil",
+   "credit": "Lex vB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Mushroom%27s_roots_(myc%C3%A9lium).jpg"
+  }
  },
  {
   "id": "ada-lovelace",
@@ -416,7 +493,13 @@
    "serendipity",
    "spacing-effect",
    "library-alexandria"
-  ]
+  ],
+  "image": {
+   "alt": "Ada Lovelace in a daguerreotype from 1843",
+   "credit": "Antoine Claudet (1843)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+  }
  },
  {
   "id": "great-stink",
@@ -446,7 +529,13 @@
    "library-alexandria",
    "age-of-earth",
    "longitude-clock"
-  ]
+  ],
+  "image": {
+   "alt": "“The Silent Highwayman”, an 1858 Punch cartoon of Death rowing a boat on the filthy Thames",
+   "credit": "Punch (1858)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:The_silent_highwayman.jpg"
+  }
  },
  {
   "id": "longitude-clock",
@@ -484,7 +573,13 @@
    "great-stink",
    "ada-lovelace",
    "first-bug"
-  ]
+  ],
+  "image": {
+   "alt": "Portrait of the clockmaker John Harrison, painted in 1767",
+   "credit": "Thomas King (1767)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde).jpg"
+  }
  },
  {
   "id": "great-wave",
@@ -513,7 +608,13 @@
    "vermeer-blue",
    "serendipity",
    "blue-sky"
-  ]
+  ],
+  "image": {
+   "alt": "The Great Wave off Kanagawa: a towering wave over three boats, with Mount Fuji small in the distance",
+   "credit": "Katsushika Hokusai, Metropolitan Museum of Art",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+  }
  },
  {
   "id": "mondegreen",
@@ -542,7 +643,13 @@
    "serendipity",
    "change-blindness",
    "great-wave"
-  ]
+  ],
+  "image": {
+   "alt": "Title page of Reliques of Ancient English Poetry (1775), a collection of old ballads and songs",
+   "credit": "Thomas Percy (J. Dodsley, 1775)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Relicsofanciente03perciala_0007.jpg"
+  }
  },
  {
   "id": "first-bug",
@@ -571,7 +678,13 @@
    "ada-lovelace",
    "longitude-clock",
    "mondegreen"
-  ]
+  ],
+  "image": {
+   "alt": "The 1947 Harvard Mark II logbook page with a moth taped beside the note “First actual case of bug being found”",
+   "credit": "Naval Surface Warfare Center, Dahlgren",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg"
+  }
  },
  {
   "id": "zeigarnik",
@@ -600,7 +713,13 @@
    "spacing-effect",
    "dichotomy-of-control",
    "change-blindness"
-  ]
+  ],
+  "image": {
+   "alt": "Bluma Zeigarnik in 1921",
+   "credit": "Andrey Zeigarnik (1921)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Bluma_Zeigarnik,_April_3,_1921.jpg"
+  }
  },
  {
   "id": "bee-hexagons",
@@ -629,7 +748,14 @@
    "octopus-arms",
    "wood-wide-web",
    "tardigrades"
-  ]
+  ],
+  "image": {
+   "alt": "A honey bee on the hexagonal wax cells of a honeycomb",
+   "credit": "Thomas Bresson",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:ComputerHotline_-_Apis_mellifera_(by)_(1).jpg"
+  }
  },
  {
   "id": "marys-room",
@@ -658,7 +784,14 @@
    "ship-of-theseus",
    "blue-sky",
    "change-blindness"
-  ]
+  ],
+  "image": {
+   "alt": "Ripe red tomatoes on the vine",
+   "credit": "Softeis",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+  }
  },
  {
   "id": "age-of-earth",
@@ -690,6 +823,13 @@
    "plate-tectonics",
    "great-stink",
    "blue-sky"
-  ]
+  ],
+  "image": {
+   "alt": "A fragment of the Canyon Diablo iron meteorite",
+   "credit": "Geoffrey Notkin, Aerolite Meteorites",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Canyon-diablo-meteorite.jpg"
+  }
  }
 ]

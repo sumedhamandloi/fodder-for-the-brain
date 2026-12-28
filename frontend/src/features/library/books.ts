@@ -64,7 +64,7 @@ export const BOOK_SHELVES: { id: Book['shelf']; label: string }[] = [
 ];
 
 /** Every book has a small cover in public/assets/covers, taken from Open Library (credited on the shelf). */
-export const bookCover = (b: Book) => `/assets/covers/${b.id}.jpg`;
+export const bookCover = (b: Book) => `/assets/covers/${b.id}.webp`;
 
 export function bookLink(b: Book) {
   const q = encodeURIComponent(`${b.title} ${b.author}`);

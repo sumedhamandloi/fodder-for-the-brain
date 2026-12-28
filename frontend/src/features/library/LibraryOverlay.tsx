@@ -169,6 +169,11 @@ function Saved() {
   );
 }
 
+/** Reads mark titles and emphasis as *text*; show them in italics rather than as stray asterisks. */
+function withItalics(text: string) {
+  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+}
+
 function Reader({ id, from, scrollRef }: { id: string; from?: LibraryView; scrollRef: React.RefObject<HTMLDivElement> }) {
   const r = byId(id)!;
   const saved = useSession((st) => st.ideas.includes(id));
@@ -209,7 +214,7 @@ function Reader({ id, from, scrollRef }: { id: string; from?: LibraryView; scrol
         para.startsWith('## ') ? (
           <h3 key={i} className={s.h3}>{para.slice(3)}</h3>
         ) : (
-          <p key={i} className={s.para}>{para}</p>
+          <p key={i} className={s.para}>{withItalics(para)}</p>
         ),
       )}
       <aside className={s.reflect} ref={reflectRef}>

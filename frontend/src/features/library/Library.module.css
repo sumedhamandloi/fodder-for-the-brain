@@ -75,7 +75,8 @@
 .title { font-family: var(--font-read); font-weight: 600; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 24px; color: var(--c-forest); }
 .title:focus { outline: none; }
 .figure { margin: -8px 0 28px; }
-.figure img { display: block; width: 100%; max-height: 360px; object-fit: cover; background: var(--c-parchment-lo); border: 1px solid var(--c-wood); }
+.figure img { display: block; max-width: 100%; max-height: 360px; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--c-wood); }
+.figure figcaption { text-align: center; }
 .figure figcaption { font-family: var(--font-read); font-size: 13px; line-height: 1.4; color: var(--c-wood); margin-top: 6px; }
 .figure figcaption a { color: inherit; }
 .h3 { font-family: var(--font-read); font-size: 21px; margin: 32px 0 8px; color: var(--c-forest); }

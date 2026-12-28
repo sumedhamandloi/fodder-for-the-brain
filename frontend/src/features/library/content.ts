@@ -32,10 +32,10 @@ export interface Read {
   reflect: string; // a question to sit with
   sources: Source[];
   related: string[]; // at most three ids: "follow the thought"
-  image?: ReadImage; // files live at /assets/reads/<id>.jpg (and <id>_s.jpg for shelf thumbnails)
+  image?: ReadImage; // files live at /assets/reads/<id>.webp (and <id>_s.webp for shelf thumbnails)
 }
 
-export const readImage = (r: Read, small = false) => `/assets/reads/${r.id}${small ? '_s' : ''}.jpg`;
+export const readImage = (r: Read, small = false) => `/assets/reads/${r.id}${small ? '_s' : ''}.webp`;
 
 /** The reads live in reads.json so the Python learning engine can use exactly the same library. */
 export const READS: Read[] = readsJson as Read[];
