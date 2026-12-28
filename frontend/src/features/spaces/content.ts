@@ -89,18 +89,42 @@ export interface PatternPuzzle {
   sequence: string[];
   options: string[];
   answer: string;
+  hint: string; // a nudge, offered before the answer
   why: string;
 }
 
+/** Roughly easiest first. Each has one clean rule; the nudge points at where to look, never at the answer. */
 export const PATTERNS: PatternPuzzle[] = [
-  { id: 'p1', sequence: ['2', '4', '8', '16'], options: ['18', '24', '32', '20'], answer: '32', why: 'Each number doubles.' },
-  { id: 'p2', sequence: ['1', '1', '2', '3', '5'], options: ['7', '8', '6', '10'], answer: '8', why: 'Each number is the sum of the two before it (the Fibonacci sequence).' },
-  { id: 'p3', sequence: ['Mon', 'Wed', 'Fri', 'Sun'], options: ['Mon', 'Tue', 'Sat', 'Thu'], answer: 'Tue', why: 'Every other day of the week: skip one each time, so after Sunday (skip Monday) comes Tuesday.' },
-  { id: 'p4', sequence: ['A', 'C', 'F', 'J'], options: ['M', 'N', 'O', 'K'], answer: 'O', why: 'The gaps grow by one each time: +2, +3, +4, then +5.' },
-  { id: 'p5', sequence: ['1', '4', '9', '16'], options: ['20', '25', '24', '32'], answer: '25', why: 'These are square numbers: 1², 2², 3², 4², so next is 5².' },
-  { id: 'p6', sequence: ['3', '6', '5', '10', '9'], options: ['8', '18', '12', '13'], answer: '18', why: 'The rule alternates: double, then subtract one.' },
-  { id: 'p7', sequence: ['O', 'T', 'T', 'F', 'F'], options: ['S', 'G', 'E', 'N'], answer: 'S', why: 'First letters of One, Two, Three, Four, Five… so next is Six.' },
-  { id: 'p8', sequence: ['31', '28', '31', '30'], options: ['29', '31', '30', '28'], answer: '31', why: 'Days in each month: January, February, March, April… then May has 31.' },
+  { id: 'p1', sequence: ['2', '3', '5', '9', '17'], options: ['33', '32', '34', '31'], answer: '33',
+    hint: 'Look at the gaps between the numbers.',
+    why: 'The gaps double each time: +1, +2, +4, +8, so next is +16 and 17 + 16 = 33. (Or: double each number and take away one.)' },
+  { id: 'p2', sequence: ['Z', 'X', 'U', 'Q', 'L'], options: ['F', 'G', 'H', 'E'], answer: 'F',
+    hint: 'Count backwards through the alphabet. How big is each step?',
+    why: 'Stepping back through the alphabet by 2, then 3, 4, 5 letters. The next step is 6 letters back from L, which lands on F.' },
+  { id: 'p3', sequence: ['1', '2', '6', '24', '120'], options: ['720', '240', '600', '144'], answer: '720',
+    hint: 'Divide each number by the one before it.',
+    why: 'Multiply by 2, then 3, then 4, then 5, so next is ×6: 120 × 6 = 720. These are the factorials: 1 × 2 × 3 × 4 × 5 × 6.' },
+  { id: 'p4', sequence: ['1', '2', '4', '7', '28', '33', '198'], options: ['205', '1386', '204', '226'], answer: '205',
+    hint: 'Two rules are taking turns.',
+    why: 'Add 1, multiply by 2, add 3, multiply by 4, add 5, multiply by 6… so next you add 7: 198 + 7 = 205.' },
+  { id: 'p5', sequence: ['1', '4', '27', '256'], options: ['3125', '625', '1024', '3025'], answer: '3125',
+    hint: 'Each number is a whole number raised to a power. Which numbers, and which powers?',
+    why: 'Each number is raised to its own power: 1¹, 2², 3³, 4⁴. Next is 5⁵ = 3125.' },
+  { id: 'p6', sequence: ['1', '2', '6', '30', '210'], options: ['2310', '1470', '2520', '1890'], answer: '2310',
+    hint: 'Divide each number by the one before. Do those multipliers have something in common?',
+    why: 'Multiply by 2, 3, 5, then 7: the prime numbers. The next prime is 11, and 210 × 11 = 2310.' },
+  { id: 'p7', sequence: ['61', '52', '63', '94', '46'], options: ['18', '81', '77', '27'], answer: '18',
+    hint: 'Try reading each number backwards.',
+    why: 'Read backwards they are 16, 25, 36, 49, 64: the square numbers. The next square is 81, which written backwards is 18.' },
+  { id: 'p8', sequence: ['3', '3', '5', '4', '4', '3', '5', '5'], options: ['4', '5', '3', '6'], answer: '4',
+    hint: 'These numbers describe words, not amounts.',
+    why: 'They count the letters in one, two, three, four, five, six, seven, eight. Next is “nine”, which has 4 letters.' },
+  { id: 'p9', sequence: ['8', '5', '4', '9', '1', '7', '6'], options: ['3', '2', '0', '10'], answer: '3',
+    hint: 'Say each number out loud. Is there an order to the words?',
+    why: 'The digits are in alphabetical order of their names: eight, five, four, nine, one, seven, six… then three (followed by two and zero).' },
+  { id: 'p10', sequence: ['1', '11', '21', '1211', '111221'], options: ['312211', '1112221', '13112221', '3112221'], answer: '312211',
+    hint: 'Read the previous term aloud, describing exactly what you see.',
+    why: 'Each term describes the one before. “1” is one 1, so 11. “11” is two 1s, so 21. “21” is one 2, one 1, so 1211. And “111221” is three 1s, two 2s, one 1: 312211. It’s called the look-and-say sequence.' },
 ];
 
 export interface Case {
@@ -111,51 +135,89 @@ export interface Case {
   question: string;
   options: string[];
   answer: string;
+  hint: string; // a nudge, offered before the answer
   reasoning: string;
 }
 
+/** Each case has exactly one answer that follows from the clues alone. Roughly easiest first. */
 export const CASES: Case[] = [
   {
     id: 'c1',
-    title: 'The Missing Scone',
-    story: 'A scone has vanished from the library windowsill. Three regulars were in the room: Mabel, Theo and Juniper.',
+    title: 'The Sunrise Queue',
+    story: 'Five neighbours walked down to the dock one morning to watch the sunrise, arriving one at a time: Mabel, Theo, Rosa, Finn and Juniper.',
     clues: [
-      'Whoever took it left crumbs on the ladder.',
-      'Theo never climbs the ladder; he’s afraid of heights.',
-      'Juniper was outside mapping mushrooms the whole morning.',
+      'Rosa arrived immediately after Theo.',
+      'Mabel arrived before Theo.',
+      'Finn arrived after Rosa, but he wasn’t the last to arrive.',
+      'At least three people were already on the dock when Juniper got there.',
     ],
-    question: 'Who took the scone?',
-    options: ['Mabel', 'Theo', 'Juniper'],
-    answer: 'Mabel',
-    reasoning: 'The crumbs on the ladder mean the taker climbed it. Theo never climbs, and Juniper wasn’t there, which leaves Mabel. (She says she was “checking the top shelf”.)',
+    question: 'Who arrived fourth?',
+    options: ['Rosa', 'Finn', 'Juniper', 'Theo'],
+    answer: 'Finn',
+    hint: 'The first three clues chain four people into an order. Then ask where Juniper can fit.',
+    reasoning: 'Clues 1 to 3 give Mabel, then Theo, then Rosa straight after him, then Finn. Juniper has at least three people before her, so she is fourth or fifth. If she were fourth, Finn would be last, which clue 3 rules out. So the order is Mabel, Theo, Rosa, Finn, Juniper, and Finn is fourth.',
   },
   {
     id: 'c2',
-    title: 'The Muddy Pawprints',
-    story: 'Muddy pawprints lead across the cottage floor. The frog, the cat and the duck were all in the garden this morning.',
+    title: 'The Mislabelled Seed Packets',
+    story: 'Rosa has three seed packets labelled “Tulip”, “Lavender” and “Tulip & Lavender”. She admits, a little embarrassed, that every label is on the wrong packet. Tulip and lavender seeds are easy to tell apart.',
     clues: [
-      'The prints have four toes and no webbing.',
-      'Frogs and ducks both have webbed feet.',
-      'The cat was seen napping on the warm path.',
+      'Every label is wrong.',
+      'You may shake out just one seed, from just one packet.',
+      'After that, you must relabel all three packets correctly.',
     ],
-    question: 'Whose prints are they?',
-    options: ['The frog', 'The cat', 'The duck'],
-    answer: 'The cat',
-    reasoning: 'No webbing rules out the frog and the duck. The cat was nearby on the path, and cats leave four-toed prints.',
+    question: 'Which packet should you take a seed from?',
+    options: ['The one labelled “Tulip”', 'The one labelled “Lavender”', 'The one labelled “Tulip & Lavender”'],
+    answer: 'The one labelled “Tulip & Lavender”',
+    hint: 'Is there a packet you can be sure is not the mix?',
+    reasoning: 'The packet labelled “Tulip & Lavender” can’t be the mix, because its label is wrong. So it holds only one kind, and a single seed tells you which. Say it’s tulip. The packet labelled “Lavender” can’t be lavender (wrong label) and can’t be tulip (you’ve just found that one), so it’s the mix. The last packet, labelled “Tulip”, must be lavender. One seed fixes all three. From any other packet, one seed could leave you guessing.',
   },
   {
     id: 'c3',
-    title: 'The Early Bloom',
-    story: 'One tulip in Rosa’s bed opened a week before the others, though they were all planted the same day.',
+    title: 'The Koi and the Food Tin',
+    story: 'Finn has a rule he’s sure of: whenever anyone feeds the koi, the food tin gets lighter. This morning he picks up the tin, and it is definitely lighter than it was last night.',
     clues: [
-      'That tulip is closest to the warm glasshouse wall.',
-      'All the bulbs came from the same bag.',
-      'Each bed was watered the same amount.',
+      'Whenever the koi are fed, the tin gets lighter.',
+      'This morning, the tin is lighter.',
+      'Finn keeps the tin on the dock, next to the bird feeder.',
     ],
-    question: 'What’s the most likely reason it bloomed early?',
-    options: ['A different kind of bulb', 'More water', 'Extra warmth'],
-    answer: 'Extra warmth',
-    reasoning: 'Same bag rules out a different bulb; same watering rules out water. The one difference left is warmth from the glasshouse wall, and warmth speeds up blooming.',
+    question: 'Can Finn be sure someone fed the koi?',
+    options: ['Yes, certainly', 'No, not from this alone', 'No, this proves nobody fed them'],
+    answer: 'No, not from this alone',
+    hint: '“If it rains, the path gets wet.” The path is wet. Did it definitely rain?',
+    reasoning: 'The rule says feeding makes the tin lighter, not that only feeding does. Someone might have filled the bird feeder from it, or spilled some. Reasoning backwards from “the tin is lighter” to “the koi were fed” is a classic slip called affirming the consequent. It doesn’t prove nobody fed them either; it just doesn’t settle it.',
+  },
+  {
+    id: 'c4',
+    title: 'The Eight Pebbles',
+    story: 'Juniper has eight pebbles that look identical, but one is very slightly heavier than the rest. She has an old balance scale from the glasshouse: two pans and no weights.',
+    clues: [
+      'Exactly one pebble is heavier; the other seven weigh the same.',
+      'Each weighing compares whatever is on the two pans.',
+      'The scale can only show: left heavier, right heavier, or balanced.',
+    ],
+    question: 'What is the fewest weighings that always finds the heavy pebble?',
+    options: ['1', '2', '3', '4'],
+    answer: '2',
+    hint: 'You don’t have to put every pebble on the scale. What do the ones left off tell you?',
+    reasoning: 'Weigh three against three and leave two aside. If one side sinks, the heavy pebble is among those three: weigh one against one, and if they balance it’s the third. If the first weighing balances, it’s one of the two set aside, so weigh them against each other. Two weighings always work. One can’t: a single weighing has only three possible results, and there are eight pebbles it could be.',
+  },
+  {
+    id: 'c5',
+    title: 'The Missing Atlas',
+    story: 'Theo’s big atlas vanished from the library overnight. Four regulars have keys: Mabel, Juniper, Finn and Rosa, and one of them took it. Each says one thing:',
+    clues: [
+      'Mabel: “Juniper took it.”',
+      'Juniper: “Finn took it.”',
+      'Finn: “Juniper is lying.”',
+      'Rosa: “I didn’t take it.”',
+      'Theo knows that exactly one of these four statements is true.',
+    ],
+    question: 'Who took the atlas?',
+    options: ['Mabel', 'Juniper', 'Finn', 'Rosa'],
+    answer: 'Rosa',
+    hint: 'Look at Juniper’s and Finn’s statements together. How many of those two can be true?',
+    reasoning: 'Finn says Juniper is lying, so exactly one of those two is telling the truth, whoever took it. That uses up the one true statement, so Mabel and Rosa must both be lying. Rosa lying means she took it. Check: Mabel’s claim is false, Juniper’s is false, Finn’s is true. Exactly one true statement.',
   },
 ];
 

@@ -54,10 +54,18 @@ test('glasshouse thought experiment, a playground puzzle and the curiosity garde
   await page.getByRole('button', { name: 'Brain Playground' }).click();
   const pg = page.getByRole('dialog', { name: 'Brain Playground' });
   await expect(pg).toBeVisible({ timeout: 45_000 });
+  // a wrong guess invites another go; the nudge and the answer are there when wanted
   await pg.getByRole('button', { name: '32', exact: true }).click();
-  await expect(pg.getByText('Each number doubles.')).toBeVisible();
+  await expect(pg.getByText(/Not that one/)).toBeVisible();
+  await pg.getByRole('button', { name: 'A small nudge' }).click();
+  await expect(pg.getByText('Look at the gaps between the numbers.')).toBeVisible();
+  await pg.getByRole('button', { name: '33', exact: true }).click();
+  await expect(pg.getByText(/The gaps double each time/)).toBeVisible();
   await pg.getByRole('tab', { name: 'Little Detective' }).click();
-  await pg.getByRole('button', { name: 'Mabel', exact: true }).click();
+  await pg.getByRole('button', { name: 'Show me' }).click();
+  await expect(pg.getByText(/It’s Finn\./)).toBeVisible();
+  await pg.getByRole('button', { name: 'Another case' }).click();
+  await pg.getByRole('button', { name: 'The one labelled “Tulip & Lavender”' }).click();
   await expect(pg.getByText(/Well reasoned/)).toBeVisible();
   await pg.getByRole('button', { name: 'Back to the garden' }).click();
 

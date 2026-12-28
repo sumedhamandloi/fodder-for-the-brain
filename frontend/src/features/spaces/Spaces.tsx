@@ -144,9 +144,41 @@ function Playground() {
   );
 }
 
+/**
+ * Shared answer flow for the harder puzzles: a wrong pick invites another go (no score, no penalty),
+ * a nudge is there if wanted, and the full explanation shows once solved or when asked for.
+ */
+function Answering({ options, answer, hint, explain, right }: { options: string[]; answer: string; hint: string; explain: string; right: string }) {
+  const [pick, setPick] = useState<string | null>(null);
+  const [nudge, setNudge] = useState(false);
+  const [shown, setShown] = useState(false);
+  const solved = pick === answer;
+  const done = solved || shown;
+  return (
+    <>
+      <div className={s.row}>
+        {options.map((o) => (
+          <PixelButton key={o} variant="quiet" aria-pressed={pick === o} disabled={done && o !== answer} onClick={() => setPick(o)}>{o}</PixelButton>
+        ))}
+      </div>
+      {done ? (
+        <p className={s.reveal} role="status">{solved ? right : `It’s ${answer}. `}{explain}</p>
+      ) : (
+        <>
+          {pick && <p className={s.ok} role="status">Not that one. Have another go: there’s no rush.</p>}
+          {nudge && <p className={s.hint}>{hint}</p>}
+          <div className={s.row}>
+            {!nudge && <PixelButton variant="quiet" onClick={() => setNudge(true)}>A small nudge</PixelButton>}
+            <PixelButton variant="quiet" onClick={() => setShown(true)}>Show me</PixelButton>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
 function PatternGame() {
   const [i, setI] = useState(0);
-  const [pick, setPick] = useState<string | null>(null);
   const p = PATTERNS[i];
   return (
     <section className={s.section}>
@@ -155,25 +187,14 @@ function PatternGame() {
         {p.sequence.map((x, k) => <span key={k} className={s.tile}>{x}</span>)}
         <span className={`${s.tile} ${s.blank}`}>?</span>
       </div>
-      <div className={s.row}>
-        {p.options.map((o) => (
-          <PixelButton key={o} variant="quiet" aria-pressed={pick === o} onClick={() => setPick(o)}>{o}</PixelButton>
-        ))}
-      </div>
-      {pick && (
-        <p className={s.reveal}>
-          {pick === p.answer ? 'Yes. ' : `Interesting guess. The pattern points to ${p.answer}. `}
-          {p.why}
-        </p>
-      )}
-      <PixelButton variant="quiet" onClick={() => { setI((i + 1) % PATTERNS.length); setPick(null); }}>Another pattern</PixelButton>
+      <Answering key={p.id} options={p.options} answer={p.answer} hint={p.hint} explain={p.why} right="Yes. " />
+      <PixelButton variant="quiet" onClick={() => setI((i + 1) % PATTERNS.length)}>Another pattern</PixelButton>
     </section>
   );
 }
 
 function DetectiveGame() {
   const [i, setI] = useState(0);
-  const [pick, setPick] = useState<string | null>(null);
   const c = CASES[i];
   return (
     <section className={s.section}>
@@ -181,13 +202,8 @@ function DetectiveGame() {
       <p className={s.reading}>{c.story}</p>
       <ol className={s.clues}>{c.clues.map((cl) => <li key={cl}>{cl}</li>)}</ol>
       <p className={s.question}>{c.question}</p>
-      <div className={s.row}>
-        {c.options.map((o) => (
-          <PixelButton key={o} variant="quiet" aria-pressed={pick === o} onClick={() => setPick(o)}>{o}</PixelButton>
-        ))}
-      </div>
-      {pick && <p className={s.reveal}>{pick === c.answer ? 'Well reasoned. ' : 'Not quite, but let’s walk through it. '}{c.reasoning}</p>}
-      <PixelButton variant="quiet" onClick={() => { setI((i + 1) % CASES.length); setPick(null); }}>Another case</PixelButton>
+      <Answering key={c.id} options={c.options} answer={c.answer} hint={c.hint} explain={c.reasoning} right="Well reasoned. " />
+      <PixelButton variant="quiet" onClick={() => setI((i + 1) % CASES.length)}>Another case</PixelButton>
     </section>
   );
 }

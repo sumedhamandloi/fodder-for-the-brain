@@ -17,6 +17,7 @@
 .field { display: grid; gap: 6px; font-size: calc(var(--px) * 4.5); color: var(--c-wood-dk); }
 .field textarea { font-family: var(--font-read); font-size: 17px; line-height: 1.6; padding: 10px 12px; background: var(--c-parchment-hi); border: calc(var(--px) * 1) solid var(--c-ink); resize: vertical; }
 .ok { font-family: var(--font-read); color: var(--c-moss); margin: 0; }
+.hint { font-family: var(--font-read); font-size: 17px; line-height: 1.6; margin: 0; font-style: italic; color: var(--c-wood-dk); padding-left: 12px; border-left: 3px solid var(--c-blossom); }
 .reveal { font-family: var(--font-read); font-size: 17px; line-height: 1.6; margin: 0; padding: 10px 14px; background: #fff3c4; border: 1px solid #e9b45f; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .card, .bed {

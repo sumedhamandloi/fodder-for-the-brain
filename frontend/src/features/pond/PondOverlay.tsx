@@ -7,20 +7,27 @@ import { addEntry, deleteEntry, listEntries, JournalEntry } from '../../services
 import { isPlaying, startAmbience, stopAmbience } from './ambience';
 import s from './Pond.module.css';
 
-/** Gentle prompts for paying attention. There is no right answer and nothing to finish. */
+/**
+ * Gentle prompts for paying attention to wherever the player really is: at a desk, on a sofa, on a bus.
+ * Nothing assumes they are outdoors or near water. There is no right answer and nothing to finish.
+ */
 const NOTICE = [
-  'Look at the water for a minute. How many different kinds of movement can you find?',
-  'Listen. What is the quietest sound you can hear right now?',
-  'Find something nearby that is a colour you hadn’t noticed today.',
-  'Watch one leaf, cloud or ripple until it changes. What changed first?',
-  'What does the air feel like on your skin at this moment?',
-  'Notice your breathing without changing it. Is it fast, slow, shallow, deep?',
-  'Pick one plant or tree you can see. What shape do its leaves make?',
-  'Is there any light moving: reflections, flickers, shadows? Follow it for a moment.',
-  'What smell is in the air, even a faint one?',
-  'Find three things that are perfectly still.',
-  'Look at the sky. What is it doing that it wasn’t doing an hour ago?',
-  'What small creature could be living within a metre of you?',
+  'Wherever you are, what is the quietest sound you can hear right now?',
+  'Look up from the screen. What is the first thing your eyes land on?',
+  'Where are your shoulders right now? Let them drop a little, and notice how that feels.',
+  'Find something within reach that you haven’t really looked at in weeks.',
+  'What is the light like where you are: bright or dim, warm or cool? Where is it coming from?',
+  'Notice one sound you usually tune out: a fan, traffic, the fridge, a clock.',
+  'What did you last eat or drink? What do you remember about how it tasted?',
+  'Think back over today. Which small moment would you like to keep?',
+  'Touch something near you: a sleeve, a table, a cup. Is it warm or cool, rough or smooth?',
+  'If there’s a window nearby, look out for a moment. What is moving out there?',
+  'Notice your breathing without changing it. Is it quick or slow, shallow or deep?',
+  'What can you see right now that someone made with care?',
+  'Who was the last person who made you smile? What did they do?',
+  'Is there a smell in the room, even a faint one? What does it remind you of?',
+  'What is one thing today that went better than you expected?',
+  'Close your eyes for three slow breaths. When you open them, what looks different?',
 ];
 
 type Tab = 'notice' | 'journal' | 'garden';
