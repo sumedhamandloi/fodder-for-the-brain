@@ -7,7 +7,7 @@
   padding: 16px;
   background: rgba(16, 41, 30, 0.3);
 }
-.panel { width: min(94vw, calc(var(--px) * 210)); max-height: 92vh; overflow-y: auto; }
+.panel { width: min(94vw, calc(var(--px) * 210)); max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
 .lede { font-family: var(--font-read); font-style: italic; font-size: clamp(16px, calc(var(--px) * 5.5), 19px); color: var(--c-wood); margin: 0 0 calc(var(--px) * 3); }
 .tabs { display: flex; flex-wrap: wrap; gap: calc(var(--px) * 2); align-items: center; margin-bottom: calc(var(--px) * 3); }
 .spacer { flex: 1; }

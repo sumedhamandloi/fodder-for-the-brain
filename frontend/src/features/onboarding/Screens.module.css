@@ -101,3 +101,14 @@
 
 .peek { display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--px) * 2); margin-top: calc(var(--px) * 2); }
 .peek .frog { width: calc(var(--px) * 16); height: calc(var(--px) * 16); background-size: calc(var(--px) * 144) calc(var(--px) * 48); }
+
+/* ---------- small phones ---------- */
+.species { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.speciesCard { min-width: 0; }
+@media (max-width: 480px) {
+  .center { padding: 8px; place-items: start center; }
+  .card, .wide { width: 100%; max-width: 100%; }
+  .species { gap: calc(var(--px) * 1.5); }
+  .speciesCard { padding: calc(var(--px) * 1); font-size: calc(var(--px) * 4.25); }
+  .frog, .soon { zoom: 0.72; }
+}

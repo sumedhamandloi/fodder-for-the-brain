@@ -57,3 +57,14 @@
   outline-offset: calc(var(--px) * 1);
   box-shadow: inset 0 0 0 calc(var(--px) * 1) #fff8e6;
 }
+
+/* ---------- small phones: labels above their controls, one scroll for the whole card ---------- */
+.layout > *, .options, .row > * { min-width: 0; }
+@media (max-width: 480px) {
+  .layout { gap: calc(var(--px) * 3); }
+  .pedestal { padding: calc(var(--px) * 2) calc(var(--px) * 4); }
+  .options { max-height: none; overflow: visible; padding-right: 0; }
+  .row { grid-template-columns: 1fr; gap: calc(var(--px) * 1); }
+  .stepper { justify-content: space-between; }
+  .value { min-width: 0; flex: 1; }
+}

@@ -64,6 +64,8 @@ export default function App() {
   }, []);
 
   const phase = currentPhase(w);
+  // narrow screens fold the world menu behind one button; any choice closes it again
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
@@ -80,7 +82,10 @@ export default function App() {
               Fodder for the Brain
               <small>{SEASON_LABEL[currentSeason(w)]} {PHASE_LABEL[phase].toLowerCase()} in {where}</small>
             </PixelPanel>
-            <nav className={s.actions} aria-label="World menu">
+            <PixelButton variant="quiet" className={s.menuToggle} aria-expanded={menuOpen} aria-controls="world-menu" onClick={() => setMenuOpen((o) => !o)}>
+              {menuOpen ? 'Close' : 'Menu'}
+            </PixelButton>
+            <nav id="world-menu" className={`${s.actions} ${menuOpen ? s.actionsOpen : ''}`} aria-label="World menu" onClick={(e) => (e.target as HTMLElement).closest('button') && setMenuOpen(false)}>
               {w.location === 'home' && (
                 <PixelButton variant="quiet" aria-pressed={!!w.decorating} onClick={() => w.set({ decorating: w.decorating ? null : { item: null } })}>
                   Decorate
@@ -111,7 +116,10 @@ export default function App() {
           )}
 
           {quiet && (
-            <p className={s.help}>WASD / arrows to wander · click to walk · M for places</p>
+            <p className={s.help}>
+              <span className={s.helpKeys}>WASD / arrows to wander · click to walk · M for places</span>
+              <span className={s.helpTouch}>Tap anywhere to walk there</span>
+            </p>
           )}
 
           {w.openPlace && <PlaceCard id={w.openPlace} onClose={close} />}

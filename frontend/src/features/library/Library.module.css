@@ -8,7 +8,7 @@
   background: rgba(16, 41, 30, 0.45);
 }
 
-.panel { width: min(94vw, calc(var(--px) * 200)); max-height: 90vh; overflow-y: auto; }
+.panel { width: min(94vw, calc(var(--px) * 200)); max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
 .sub { margin: calc(var(--px) * -2) 0 calc(var(--px) * 3); font-size: calc(var(--px) * 4.5); color: var(--c-wood); }
 .row { display: flex; flex-wrap: wrap; gap: calc(var(--px) * 2); margin-bottom: calc(var(--px) * 3); }
 .reading { font-family: var(--font-read); font-size: clamp(16px, calc(var(--px) * 5.5), 19px); line-height: 1.6; }
@@ -47,7 +47,7 @@
 /* the reader: a calm editorial page, never a pixel font for long text */
 .page {
   width: min(94vw, 720px);
-  max-height: 92vh;
+  max-height: 92vh; max-height: 92dvh;
   overflow-y: auto;
   background: var(--c-parchment-hi);
   color: #2e1d17;

@@ -1,5 +1,5 @@
 .overlay { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; padding: 16px; background: rgba(16, 41, 30, 0.4); }
-.mapPanel { width: min(96vw, 820px); max-height: 94vh; overflow-y: auto; }
+.mapPanel { width: min(96vw, 820px); max-height: 94vh; max-height: 94dvh; overflow-y: auto; }
 .mapWrap { position: relative; width: 100%; margin-bottom: calc(var(--px) * 3); box-shadow: 0 0 0 calc(var(--px) * 1) var(--c-wood-dk); }
 .map { display: block; width: 100%; image-rendering: pixelated; }
 .pin {
@@ -30,7 +30,7 @@
 .row { display: flex; flex-wrap: wrap; gap: calc(var(--px) * 2); align-items: center; margin-bottom: calc(var(--px) * 3); }
 .here { font-family: var(--font-read); font-size: 15px; color: var(--c-wood); }
 
-.spacesPanel { width: min(96vw, 860px); max-height: 94vh; overflow-y: auto; }
+.spacesPanel { width: min(96vw, 860px); max-height: 94vh; max-height: 94dvh; overflow-y: auto; }
 .lede { font-family: var(--font-read); font-style: italic; font-size: 17px; color: var(--c-wood); margin: 0 0 calc(var(--px) * 3); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: calc(var(--px) * 3); }
 .card { display: grid; gap: 8px; align-content: start; background: var(--c-parchment-hi); border: 2px solid var(--c-parchment-lo); padding: 12px; }

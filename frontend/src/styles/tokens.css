@@ -26,7 +26,8 @@ html, body, #root {
   overflow: hidden;
 }
 
-canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+canvas { touch-action: none; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 
 :focus-visible { outline: calc(var(--px) * 1) solid var(--c-marigold); outline-offset: 2px; }
 

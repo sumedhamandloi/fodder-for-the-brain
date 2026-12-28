@@ -60,8 +60,8 @@
   padding: 16px;
 }
 
-.card { width: min(92vw, calc(var(--px) * 170)); max-height: 92vh; overflow-y: auto; }
-.wide { width: min(96vw, calc(var(--px) * 250)); max-height: 92vh; overflow-y: auto; }
+.card { width: min(92vw, calc(var(--px) * 170)); max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
+.wide { width: min(96vw, calc(var(--px) * 250)); max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
 
 .reading {
   font-family: var(--font-read);
@@ -105,4 +105,53 @@
   color: var(--c-parchment);
   text-shadow: 0 calc(var(--px) * 0.5) 0 var(--c-deep);
   opacity: 0.85;
+}
+
+/* ---------- small screens & touch ---------- */
+.menuToggle { display: none; }
+.helpTouch { display: none; }
+.card, .wide { max-height: 92dvh; }
+
+@media (pointer: coarse) {
+  .helpKeys { display: none; }
+  .helpTouch { display: inline; }
+}
+
+/* phones and narrow tablets: fold the world menu into one button, stack it under the brand */
+@media (max-width: 900px) {
+  .hudTop {
+    top: max(calc(var(--px) * 3), env(safe-area-inset-top));
+    left: max(calc(var(--px) * 3), env(safe-area-inset-left));
+    right: max(calc(var(--px) * 3), env(safe-area-inset-right));
+    gap: calc(var(--px) * 2);
+  }
+  .brand { font-size: calc(var(--px) * 5); min-width: 0; }
+  .brand small { font-size: calc(var(--px) * 3.5); }
+  .menuToggle { display: block; flex: none; min-height: 44px; }
+  .actions {
+    display: none;
+    position: absolute;
+    top: calc(100% + var(--px) * 2);
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: min(70vw, 240px);
+  }
+  .actionsOpen { display: flex; }
+  .actions > * { min-height: 44px; text-align: left; }
+  .prompt {
+    bottom: max(calc(var(--px) * 6), env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    font-size: calc(var(--px) * 5);
+  }
+  .help { bottom: max(calc(var(--px) * 3), env(safe-area-inset-bottom)); }
+  .overlay { padding: 8px; }
+  .card, .wide { width: calc(100vw - 16px); }
+}
+
+/* short landscape phones: keep the HUD out of the way */
+@media (max-height: 460px) {
+  .brand small { display: none; }
+  .help { display: none; }
 }

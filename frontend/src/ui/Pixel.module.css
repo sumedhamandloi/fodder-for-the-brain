@@ -63,3 +63,15 @@
   padding: 0 calc(var(--px) * 1);
   color: var(--c-ink);
 }
+
+/* long words and narrow content never push a panel past the screen */
+.panel { min-width: 0; overflow-wrap: break-word; }
+
+/* small phones: a slimmer frame leaves room for the content */
+@media (max-width: 480px) {
+  .panel {
+    border-width: calc(var(--px) * 5);
+    border-image-width: calc(var(--px) * 5);
+    padding: calc(var(--px) * 1.5) calc(var(--px) * 2);
+  }
+}
