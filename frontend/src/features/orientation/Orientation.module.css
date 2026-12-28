@@ -1,0 +1,38 @@
+/* hidden everywhere except a touch device held upright */
+.rotate { display: none; }
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 1000; /* above every panel and the game */
+    padding: 24px;
+    background: var(--c-deep);
+  }
+}
+
+.card { max-width: 320px; text-align: center; }
+.title { font-family: var(--font-pixel); font-size: 22px; color: var(--c-wood-dk); margin: 12px 0 8px; }
+.note { font-family: var(--font-read); font-size: 16px; line-height: 1.5; color: var(--c-ink); margin: 0; }
+
+/* a little device outline that tips over onto its side */
+.phone { display: grid; place-items: center; height: 96px; }
+.device {
+  display: block;
+  width: 40px;
+  height: 68px;
+  border: 4px solid var(--c-wood-dk);
+  border-radius: 6px;
+  background: var(--c-parchment-hi);
+  box-shadow: inset 0 -8px 0 var(--c-parchment-lo);
+  animation: tip 2.4s ease-in-out infinite;
+}
+@keyframes tip {
+  0%, 25% { transform: rotate(0deg); }
+  55%, 100% { transform: rotate(-90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .device { animation: none; transform: rotate(-90deg); }
+}

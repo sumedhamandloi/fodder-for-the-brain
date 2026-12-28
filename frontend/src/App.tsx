@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { GameHost } from './game/GameHost';
+import { LandscapeOnly } from './features/orientation/Orientation';
 import { bus } from './game/bus';
 import { PixelButton, PixelPanel, KeyCap } from './ui/Pixel';
 import { PHASES, Phase, SEASONS, Season, WEATHERS, Weather, currentPhase, currentSeason, isBusy, useWorld } from './state/world';
@@ -70,6 +71,7 @@ export default function App() {
   return (
     <>
       <GameHost />
+      <LandscapeOnly />
 
       {stage === 'title' && <TitleScreen />}
       {stage === 'signin' && <SignInScreen />}

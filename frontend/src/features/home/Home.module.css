@@ -40,7 +40,7 @@
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--px) * 24);
+  bottom: calc(var(--px) * 32); /* clear of the "E Visit…" prompt below it */
   transform: translateX(-50%);
   z-index: 18;
   font-family: var(--font-read);
